@@ -1,17 +1,127 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>examenS1_gestion_rdv</title>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+        }
+
+        nav {
+            background: #2c3e50;
+            padding: 15px 30px;
+        }
+
+        nav a {
+            color: #fff;
+            margin-right: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: none;
+            opacity: 0.85; 
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        button {
+            background: #2c3e50;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1a242f;
+        }
+
+        .statut {
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        table {
+    margin: 0 auto;          /* centre le tableau */
+    border-collapse: collapse;
+    min-width: 80%;
+}
+
+th, td {
+    padding: 10px 15px;
+    text-align: center;
+}
+
+th {
+    background-color: #f0f0f0;
+}
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="{{ path('patient_rdv_creer') }}">Créer RDV (Patient)</a>
+    <a href="{{ path('secretaire_rdv_liste') }}">Liste RDV (Secrétaire)</a>
+</nav>
+
+<div class="container">
+{% for label, messages in app.flashes %}
+    {% for message in messages %}
+        <div style="
+            background-color: {% if label == 'success' %}#d4edda{% else %}#f8d7da{% endif %};
+            color: #155724;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        ">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endfor %}
+
+    {% block body %}{% endblock %}
+</div>
+
+</body>
 </html>

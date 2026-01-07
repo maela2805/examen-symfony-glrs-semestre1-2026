@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h2>Liste des demandes de rendez-vous</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Prestation</th>
+            <th>Spécialité</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for rdv in rdvs %}
+        <tr>
+            <td>{{ rdv.patient.nom }} {{ rdv.patient.prenom }}</td>
+            <td>{{ rdv.typePrestation.value }}</td>
+            <td>{{ rdv.specialite.value }}</td>
+            <td>{{ rdv.dateRdv|date('d/m/Y') }}</td>
+            <td>{{ rdv.statut.value }}</td>
+            <td>
+                {% if rdv.statut.name == 'EN_ATTENTE' %}
+                    <a href="{{ path('rdv_valider', {id: rdv.id}) }}">Valider</a> |
+                    <a href="{{ path('rdv_refuser', {id: rdv.id}) }}">Refuser</a>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="6">Aucune demande enregistrée</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

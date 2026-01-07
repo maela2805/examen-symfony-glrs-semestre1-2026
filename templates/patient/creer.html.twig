@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h2>Formulaire de demande de rendez-vous</h2>
+
+<div class="row">
+    <div class="col">
+        <label>Nom</label>
+        <input type="text" value="{{ patient.nom }}" readonly>
+    </div>
+
+    <div class="col">
+        <label>Prénom</label>
+        <input type="text" value="{{ patient.prenom }}" readonly>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <label>Téléphone</label>
+        <input type="text" value="{{ patient.telephone }}" readonly>
+    </div>
+
+    <div class="col">
+        <label>Adresse</label>
+        <input type="text" value="{{ patient.adresse }}" readonly>
+    </div>
+</div>
+
+<hr>
+
+{{ form_start(form) }}
+
+<div class="row">
+    <div class="col">
+        {{ form_label(form.dateRdv, 'Date du rendez-vous') }}
+        {{ form_widget(form.dateRdv) }}
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        {{ form_label(form.typePrestation, 'Type de prestation') }}
+        {{ form_widget(form.typePrestation) }}
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col">
+        {{ form_label(form.specialite, 'Spécialité') }}
+        {{ form_widget(form.specialite) }}
+    </div>
+</div>
+
+<div class="statut">
+    Statut : EN ATTENTE
+</div>
+
+<button type="submit">Enregistrer la demande</button>
+
+{{ form_end(form) }}
+
+{% endblock %}
